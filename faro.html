@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faro Pequeno de Baiona - Taberna Atlántica con vistas ao océano. Experiencia gastronómica única en Cabo Silleiro.">
+    <title>Faro Pequeno de Baiona • Taberna Atlántica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --marine: #0a3d62;
+            --beige: #e6d5b8;
+            --light-blue: #81d4fa;
+        }
+        
+        * { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .tailwind-ready { font-family: 'Inter', system_ui, sans-serif; }
+        .title-font { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(10, 61, 98, 0.72) 0%, rgba(10, 61, 98, 0.28) 100%),
+                        url('https://static.wixstatic.com/media/84f41f_02a4442aaf1943acb414c929dc73a8a0~mv2.jpg/v1/fill/w_1146,h_765,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/84f41f_02a4442aaf1943acb414c929dc73a8a0~mv2.jpg') center/cover no-repeat fixed;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 950ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        .glass {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px -10px rgb(10 61 98);
+        }
+        
+        .video-container, .matterport-container {
+            position: relative;
+            padding-top: 56.25%;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 35px 70px -20px rgb(10 61 98);
+        }
+        
+        .matterport-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a3d62, #003f5c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .star { color: #facc15; cursor: pointer; }
+        
+        .map-container {
+            height: 420px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgb(10 61 98);
+        }
+
+        .wave-success {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(10, 45, 85, 0.85) 20%, rgba(129, 212, 250, 0.35) 50%, transparent 80%);
+            border-radius: 50%;
+            animation: waveExpand 1.8s ease-out forwards;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes waveExpand {
+            0% { width: 0; height: 0; opacity: 0.9; }
+            100% { width: 1200px; height: 1200px; opacity: 0; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            max-width: 520px;
+            width: 92%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0);
+        }
+    </style>
+</head>
+<body class="tailwind-ready bg-[#f8f5f0] text-[#0a3d62]">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/95 backdrop-blur-xl border-b border-[#e6d5b8]/70 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-x-4">
+                <i class="fa-solid fa-lightbulb text-4xl text-[#0a3d62]"></i>
+                <h2 class="title-font italic text-3xl tracking-[-1px]">Faro Pequeno</h2>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-9 text-sm font-medium uppercase tracking-widest">
+                <a href="#inicio" class="hover:text-[#81d4fa]">Inicio</a>
+                <a href="#historia" class="hover:text-[#81d4fa]">Historia</a>
+                <a href="#experiencia" class="hover:text-[#81d4fa]">Experiencia</a>
+                <a href="#equipo" class="hover:text-[#81d4fa]">O Equipo</a>
+                <a href="#como-llegar" class="hover:text-[#81d4fa]">Horarios e Como Chegar</a>
+                <a href="#reservar" class="hover:text-[#81d4fa]">Reservar Mesa</a>
+                <a href="#peregrinacion" class="hover:text-[#81d4fa]">Centro de Peregrinación</a>
+                <a href="#multimedia" class="hover:text-[#81d4fa]">Multimedia</a>
+                <a href="#reseñas" class="hover:text-[#81d4fa]">Reseñas</a>
+                <a href="#faq" class="hover:text-[#81d4fa]">FAQ</a>
+            </div>
+            
+            <a href="https://faropequeno.com/" target="_blank"
+               class="bg-[#0a3d62] hover:bg-[#003f5c] text-white px-8 py-3.5 rounded-3xl flex items-center gap-x-3 text-sm font-semibold uppercase">
+                <i class="fa-solid fa-utensils"></i>
+                RESERVAR MESA
+            </a>
+        </div>
+    </nav>
+
+    <!-- INICIO -->
+    <header id="inicio" class="hero-bg h-screen flex items-center relative text-white">
+        <div class="max-w-7xl mx-auto px-8 z-10">
+            <div class="max-w-2xl">
+                <div class="inline-flex px-5 py-2 bg-white/10 backdrop-blur-md rounded-3xl text-sm font-medium mb-8">
+                    CABO SILLEIRO • BAIONA • GALICIA
+                </div>
+                <h1 class="title-font italic text-7xl md:text-[88px] leading-none tracking-[-3px] mb-6">
+                    Faro Pequeno<br>de Baiona
+                </h1>
+                <p class="text-2xl md:text-3xl text-white/90 max-w-lg">
+                    O gardián do Atlántico. Un faro con historia, luz e alma, convertido hoxe nun lugar máxico para comer fronte ao mar.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-12">
+                    <a href="#multimedia" class="bg-white text-[#0a3d62] px-8 py-5 rounded-3xl font-semibold flex items-center gap-x-3 text-lg">
+                        <i class="fa-solid fa-cube"></i> VER EN 360° + VÍDEO
+                    </a>
+                    <a href="#reservar" class="border-2 border-white text-white px-8 py-5 rounded-3xl font-semibold flex items-center gap-x-3 text-lg hover:bg-white hover:text-[#0a3d62]">
+                        <i class="fa-solid fa-utensils"></i> RESERVAR MESA
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 text-white/70 text-xs tracking-[2px] flex flex-col items-center">
+            <span>SCROLL PARA DESCUBRIR</span>
+            <i class="fa-solid fa-chevron-down text-3xl mt-3 animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- HISTORIA -->
+    <section id="historia" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <span class="uppercase text-xs font-semibold tracking-widest text-[#81d4fa]">MÁIS DE 160 ANOS ILUMINANDO O ATLÁNTICO</span>
+                <h2 class="title-font italic text-6xl mt-3">A historia do Faro Pequeno</h2>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-8 text-lg leading-relaxed">
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-2xl font-medium">1862 — O nacemento dun gardián</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Nunha costa salvaxe e perigosa, nace o Faro Pequeno ao nivel do mar. Cunha simple lámpada de aceite vexetal, converteuse na primeira luz de esperanza para os mariñeiros que regresaban á ría de Vigo.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-2xl font-medium">1909 — A era do petróleo</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">O progreso chega ao faro. A lámpada de aceite vexetal é substituída por petróleo, aumentando considerablemente o seu alcance.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-2xl font-medium">1924 — O paso do tempo</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Constrúese o novo Faro Grande a maior altura. O Faro Pequeno pasa a un segundo plano, pero queda como testemuño silencioso da historia marítima de Baiona.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-2xl font-medium">2024 — O renacemento</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Despois de décadas de silencio, o Faro Pequeno renace con nova vida. Restaurado con coidado, convértese nunha fermosa taberna atlántica onde se poden gozar das mellores vistas ao océano e sabores frescos do mar.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="title-font italic text-6xl text-center mb-16">A Experiencia Faro Pequeno</h2>
+            
+            <div class="mb-20">
+                <h3 class="text-3xl font-semibold mb-10 text-center">O Faro Hoxe</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass rounded-3xl p-10">
+                        <i class="fa-solid fa-ruler-combined text-5xl text-[#81d4fa] mb-6"></i>
+                        <h4 class="text-2xl font-semibold">Características</h4>
+                        <ul class="mt-6 space-y-4 text-[#0a3d62]/80">
+                            <li class="flex gap-x-3"><i class="fa-solid fa-check"></i> Torre de 8 metros ao nivel do mar</li>
+                            <li class="flex gap-x-3"><i class="fa-solid fa-check"></i> Alcance orixinal: 12 millas náuticas</li>
+                            <li class="flex gap-x-3"><i class="fa-solid fa-check"></i> Restaurado en 2024</li>
+                        </ul>
+                    </div>
+                    <div class="glass rounded-3xl p-10">
+                        <i class="fa-solid fa-map-location-dot text-5xl text-[#81d4fa] mb-6"></i>
+                        <h4 class="text-2xl font-semibold">Ubicación</h4>
+                        <p class="mt-6 text-[#0a3d62]/80">Cabo Silleiro, Baiona. Fronte ás Illas Cíes e á ría de Vigo.</p>
+                    </div>
+                    <div class="glass rounded-3xl p-10">
+                        <i class="fa-solid fa-utensils text-5xl text-[#81d4fa] mb-6"></i>
+                        <h4 class="text-2xl font-semibold">Taberna Atlántica</h4>
+                        <p class="mt-6 text-[#0a3d62]/80">Restaurado con alma mariñeira. Experiencia gastronómica con vistas ao océano.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-semibold mb-10 text-center">Sabores do Mar</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Mariscos á grella</h4><p class="text-[#0a3d62]/80 mt-2">Linguado, mexillóns, percebes e navajas</p><p class="text-[#81d4fa] font-bold mt-4">28 €</p></div>
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Pulpo á feira</h4><p class="text-[#0a3d62]/80 mt-2">Con patacas galegas e pimentón</p><p class="text-[#81d4fa] font-bold mt-4">19 €</p></div>
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Arroz negro con chocos</h4><p class="text-[#0a3d62]/80 mt-2">Arroz bomba con chocos e allo</p><p class="text-[#81d4fa] font-bold mt-4">24 €</p></div>
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Salmón ao forno</h4><p class="text-[#0a3d62]/80 mt-2">Con verduras de tempada</p><p class="text-[#81d4fa] font-bold mt-4">22 €</p></div>
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Tosta de xurelo afumado</h4><p class="text-[#0a3d62]/80 mt-2">Con crema de aguacate</p><p class="text-[#81d4fa] font-bold mt-4">16 €</p></div>
+                <div class="glass rounded-3xl p-6"><h4 class="font-semibold text-xl">Tarta de Santiago</h4><p class="text-[#0a3d62]/80 mt-2">Con xeado de vainilla</p><p class="text-[#81d4fa] font-bold mt-4">9 €</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="title-font italic text-6xl text-center mb-16">O Nosso Equipo</h2>
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="glass rounded-3xl p-8 text-center scroll-reveal">
+                    <img src="https://static01.nyt.com/images/2025/09/14/espanol/14mag-epstein-13-ES-copy1/14mag-epstein-13-superJumbo.jpg" alt="Iago Gayoso" class="w-52 h-52 mx-auto rounded-2xl object-cover shadow-lg">
+                    <h4 class="font-semibold text-3xl mt-8">Iago Gayoso</h4>
+                    <p class="text-[#81d4fa] font-medium text-xl">Propietario e Director</p>
+                    <p class="mt-6 text-[#0a3d62]/80">Único propietario do Faro Pequeno. Con paixón polo mar e pola restauración.</p>
+                </div>
+                <div class="glass rounded-3xl p-8 text-center scroll-reveal">
+                    <img src="https://ninos.kiddle.co/images/thumb/2/2b/Nicol%C3%A1s_Maduro_2025.jpg/457px-Nicol%C3%A1s_Maduro_2025.jpg" alt="Marcos Losada" class="w-52 h-52 mx-auto rounded-2xl object-cover shadow-lg">
+                    <h4 class="font-semibold text-3xl mt-8">Marcos Losada</h4>
+                    <p class="text-[#81d4fa] font-medium text-xl">Xefe de Cociña</p>
+                    <p class="mt-6 text-[#0a3d62]/80">Xefe de cociña con ampla experiencia en gastronomía mariñeira.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIOS E COMO CHEGAR -->
+    <section id="como-llegar" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="title-font italic text-6xl text-center mb-16">Horarios e Como Chegar</h2>
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="scroll-reveal">
+                    <h3 class="text-3xl font-semibold mb-8">Horario da Taberna</h3>
+                    <div class="glass rounded-3xl p-10">
+                        <table class="w-full text-left">
+                            <tr class="border-b border-[#e6d5b8]"><td class="py-4 font-medium">Xoves e Venres</td><td class="py-4 text-right">13:00 – 23:00</td></tr>
+                            <tr class="border-b border-[#e6d5b8]"><td class="py-4 font-medium">Sábados</td><td class="py-4 text-right">13:00 – 23:00</td></tr>
+                            <tr><td class="py-4 font-medium">Domingos</td><td class="py-4 text-right">13:00 – 20:00</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="scroll-reveal">
+                    <h3 class="text-3xl font-semibold mb-8">Como Chegar</h3>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2944.0000000000005!2d-8.890000!3d42.120000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd2f5e5e5e5e5e5e5%3A0x1234567890abcdef!2sFaro%20de%20Cabo%20Silleiro%2C%20Baiona!5e0!3m2!1sgl!2ses!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAR MESA -->
+    <section id="reservar" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="uppercase text-xs font-semibold tracking-widest text-[#81d4fa]">TABERNA ATLÁNTICA</span>
+                    <h2 class="title-font italic text-6xl mt-4 leading-none">Reservar mesa no Faro Pequeno</h2>
+                    <p class="mt-8 text-xl text-[#0a3d62]/80">Goza dunha experiencia gastronómica única con vistas ao Atlántico.</p>
+                    <a href="https://faropequeno.com/" target="_blank" class="mt-12 inline-flex items-center bg-[#0a3d62] text-white px-10 py-6 rounded-3xl text-xl font-semibold hover:shadow-2xl">
+                        <i class="fa-solid fa-utensils mr-4"></i> RESERVAR MESA AGORA →
+                    </a>
+                </div>
+                <div>
+                    <img src="https://static.wixstatic.com/media/84f41f_02a4442aaf1943acb414c929dc73a8a0~mv2.jpg/v1/fill/w_1146,h_765,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/84f41f_02a4442aaf1943acb414c929dc73a8a0~mv2.jpg" alt="Faro Pequeno" class="rounded-3xl shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CENTRO DE PEREGRINACIÓN -->
+    <section id="peregrinacion" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="title-font italic text-6xl text-center mb-16">Centro de Peregrinación</h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <img src="https://faropequeno.com/wp-content/uploads/2024/09/faro_pequeno_17-1024x550.jpg" alt="Centro de Peregrinación" class="rounded-3xl shadow-xl w-full">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-semibold mb-6">Vive unha experiencia espiritual no Faro Pequeno</h3>
+                    <p class="text-[#0a3d62]/80 mb-8">O Faro Pequeno ofrece un espazo único de retiro e peregrinación.</p>
+                    <button onclick="openPeregrinacionModal()" class="bg-[#0a3d62] hover:bg-[#003f5c] text-white px-10 py-6 rounded-3xl text-xl font-semibold flex items-center gap-x-3">
+                        <i class="fa-solid fa-calendar-days"></i> Reservar Peregrinación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MULTIMEDIA -->
+    <section id="multimedia" class="py-24 bg-[#0a3d62] text-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <h2 class="title-font italic text-6xl text-center mb-16">Multimedia</h2>
+            
+            <div class="mb-20">
+                <h3 class="text-3xl font-semibold mb-8 text-center">Tour Virtual 360° Interior</h3>
+                <div class="matterport-container">
+                    <iframe src="https://my.matterport.com/show/?m=dtV9raxgF1r" width="100%" height="100%" allowfullscreen allow="xr-spatial-tracking; gyroscope; accelerometer"></iframe>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-3xl font-semibold mb-8 text-center">Vídeo do Faro Pequeno</h3>
+                <div class="video-container relative">
+                    <video id="faroVideo" controls autoplay muted loop playsinline class="w-full h-full object-cover">
+                        <source src="" type="video/mp4">
+                    </video>
+                    <div id="videoPlaceholder" class="video-placeholder">
+                        <i class="fa-solid fa-video text-7xl mb-6 opacity-70"></i>
+                        <p class="text-2xl font-medium">Espazo para o teu vídeo</p>
+                        <p class="text-white/70 mt-2">Pega aquí o teu vídeo editado sobre o Faro Pequeno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="reseñas" class="py-24 bg-[#f8f5f0]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <span class="uppercase text-xs font-semibold tracking-widest text-[#81d4fa]">O QUE DICEN OS NOSOS VISITANTES</span>
+                <h2 class="title-font italic text-6xl mt-3">Reseñas</h2>
+            </div>
+            <div id="reseñas-list" class="grid md:grid-cols-2 gap-8 mb-16"></div>
+
+            <div class="glass rounded-3xl p-10 max-w-2xl mx-auto">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Deixa a túa reseña</h3>
+                <form id="reseña-form" class="space-y-6">
+                    <input type="text" id="nome" placeholder="Nome" required class="w-full px-5 py-3 border border-gray-300 rounded-2xl">
+                    <input type="tel" id="telefono" placeholder="Teléfono (opcional)" class="w-full px-5 py-3 border border-gray-300 rounded-2xl">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Valoración</label>
+                        <div class="flex gap-2 text-3xl" id="estrellas">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" id="valoracion" value="5">
+                    </div>
+                    <textarea id="comentario" rows="4" placeholder="O teu comentario..." required class="w-full px-5 py-3 border border-gray-300 rounded-2xl"></textarea>
+                    <button type="submit" class="w-full bg-[#0a3d62] text-white py-4 rounded-3xl font-semibold">Publicar Reseña</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <span class="uppercase text-xs font-semibold tracking-widest text-[#81d4fa]">RESOLVEMOS AS TÚAS DÚBIDAS</span>
+                <h2 class="title-font italic text-6xl mt-3">Preguntas Frecuentes</h2>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-xl font-medium">¿É necesario reservar con antelación?</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Si, especialmente os fins de semana e para a experiencia de peregrinación. Recomendamos reservar con polo menos 48 horas de antelación.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-xl font-medium">¿Hai parking dispoñible?</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Si, contamos con parking privado gratuito para todos os nosos clientes.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-xl font-medium">¿Podo facer unha peregrinación individual?</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Si, aceptamos reservas individuais e en grupo.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-xl font-medium">¿O local é accesible para persoas con mobilidade reducida?</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">O acceso principal é accesible, pero algunhas zonas teñen escaleiras.</div>
+                </details>
+                <details class="glass rounded-3xl p-8">
+                    <summary class="flex justify-between items-center cursor-pointer text-xl font-medium">¿Aceptades tarxetas de crédito?</summary>
+                    <div class="mt-6 text-[#0a3d62]/80">Si, aceptamos tarxetas de crédito, débito e pagamento en efectivo.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="py-20 bg-white border-t border-b border-[#e6d5b8] relative overflow-hidden" id="newsletter-section">
+        <div class="max-w-7xl mx-auto px-8 text-center">
+            <h3 class="text-3xl font-semibold mb-4">Suscríbete á nosa luz</h3>
+            <p class="text-[#0a3d62]/70 mb-8 max-w-md mx-auto">Recibe as nosas ofertas especiais, eventos e as mellores postas de sol directamente no teu correo.</p>
+            <form id="newsletter-form" class="max-w-md mx-auto flex">
+                <input type="email" id="newsletter-email" placeholder="O teu email" class="flex-1 px-6 py-4 border border-gray-300 rounded-l-3xl focus:outline-none focus:border-[#81d4fa]">
+                <button type="submit" class="bg-[#0a3d62] hover:bg-[#003f5c] text-white px-8 rounded-r-3xl font-semibold">Subscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#003f5c] text-white py-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-y-12">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-x-4 text-3xl title-font italic">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Faro Pequeno
+                    </div>
+                    <p class="mt-6 text-white/70">Un faro restaurado. Unha experiencia inolvidable.</p>
+                </div>
+                <div class="md:col-span-3 text-sm space-y-2">
+                    <p class="font-medium">Carretera Faro Viejo Silleiro</p>
+                    <p>36309 Baiona, Pontevedra</p>
+                    <p class="mt-6">+34 986 00 00 00</p>
+                    <p>info@faropequeno.com</p>
+                </div>
+                <div class="md:col-span-4">
+                    <p class="uppercase text-xs tracking-widest mb-4">Síguenos</p>
+                    <div class="flex gap-x-8 text-4xl">
+                        <a href="https://www.instagram.com/faro__pequeno/" target="_blank" class="hover:text-[#81d4fa]"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/893108570553035/" target="_blank" class="hover:text-[#81d4fa]"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-12 border-t border-white/20 flex justify-center">
+                <img src="https://faropequeno.com/wp-content/uploads/2024/12/Logos-Fondos-UE-1024x132.png" alt="Fondos Unión Europea" class="max-w-full h-auto opacity-90">
+            </div>
+
+            <p class="text-xs text-white/40 text-center mt-10">
+                © 2026 Faro Pequeno de Baiona • Feito con paixón polo mar galego
+            </p>
+        </div>
+    </footer>
+
+    <!-- MODAL PEREGRINACIÓN -->
+    <div id="peregrinacion-modal" class="modal">
+        <div class="modal-content">
+            <div class="bg-[#0a3d62] text-white p-6 flex justify-between items-center">
+                <h3 class="text-2xl font-semibold">Reserva de Peregrinación</h3>
+                <button onclick="closePeregrinacionModal()" class="text-3xl leading-none hover:text-white/70">&times;</button>
+            </div>
+            <div class="p-8">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Data desexada</label>
+                    <input type="date" id="fecha-peregrinacion" class="w-full px-5 py-3 border border-gray-300 rounded-2xl">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-3">Servizos adicionais</label>
+                    <div class="space-y-3 text-sm">
+                        <label class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-[#0a3d62]"> Desayuno continental</label>
+                        <label class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-[#0a3d62]"> Almuerzo mariñeiro</label>
+                        <label class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-[#0a3d62]"> Guía espiritual</label>
+                        <label class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-[#0a3d62]"> Noche no faro</label>
+                        <label class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-[#0a3d62]"> Meditación ao solpor</label>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div><label class="block text-sm font-medium mb-2">Nome completo</label><input type="text" id="nome-pere" class="w-full px-5 py-3 border border-gray-300 rounded-2xl"></div>
+                    <div><label class="block text-sm font-medium mb-2">Teléfono</label><input type="tel" id="telefono-pere" class="w-full px-5 py-3 border border-gray-300 rounded-2xl"></div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Número de persoas</label>
+                    <input type="number" id="personas-pere" value="1" min="1" class="w-full px-5 py-3 border border-gray-300 rounded-2xl">
+                </div>
+                <button onclick="reservarPeregrinacion()" class="mt-8 w-full bg-[#0a3d62] text-white py-5 rounded-3xl font-semibold text-lg">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        }
+
+        function hideVideoPlaceholder() {
+            const placeholder = document.getElementById('videoPlaceholder');
+            if (placeholder) placeholder.style.display = 'none';
+        }
+
+        function showWaveAnimation(parentElement) {
+            const wave = document.createElement('div');
+            wave.className = 'wave-success';
+            parentElement.style.position = 'relative';
+            parentElement.appendChild(wave);
+            setTimeout(() => wave.remove(), 1900);
+        }
+
+        // Newsletter
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showWaveAnimation(document.getElementById('newsletter-section'));
+            const btn = this.querySelector('button');
+            const original = btn.textContent;
+            btn.textContent = '¡Suscrito!';
+            btn.style.backgroundColor = '#4ade80';
+            setTimeout(() => { btn.textContent = original; btn.style.backgroundColor = ''; this.reset(); }, 2000);
+        });
+
+        // Reseñas
+        let reseñas = [
+            { nome: "Ana López", telefono: "986 123 456", valoracion: 5, comentario: "Un lugar espectacular." },
+            { nome: "Carlos Martínez", telefono: "688 555 777", valoracion: 4, comentario: "Ambiente máxico e atención excelente." }
+        ];
+
+        function renderReseñas() {
+            const container = document.getElementById('reseñas-list');
+            container.innerHTML = '';
+            reseñas.forEach(r => {
+                const div = document.createElement('div');
+                div.className = 'glass rounded-3xl p-8';
+                div.innerHTML = `<div class="flex justify-between"><div><p class="font-semibold">${r.nome}</p><p class="text-sm text-gray-500">${r.telefono}</p></div><div class="flex text-2xl">${'★'.repeat(r.valoracion)}</div></div><p class="mt-6">"${r.comentario}"</p>`;
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('reseña-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const telefono = document.getElementById('telefono').value || 'Sen teléfono';
+            const valoracion = parseInt(document.getElementById('valoracion').value);
+            const comentario = document.getElementById('comentario').value;
+            reseñas.unshift({ nome, telefono, valoracion, comentario });
+            renderReseñas();
+            showWaveAnimation(this.parentElement);
+            this.reset();
+        });
+
+        document.querySelectorAll('#estrellas span').forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.dataset.value);
+                document.getElementById('valoracion').value = value;
+                document.querySelectorAll('#estrellas span').forEach((s, i) => {
+                    s.classList.toggle('text-yellow-400', i < value);
+                    s.classList.toggle('text-gray-300', i >= value);
+                });
+            });
+        });
+
+        // Modal Peregrinación
+        function openPeregrinacionModal() {
+            document.getElementById('peregrinacion-modal').style.display = 'flex';
+        }
+
+        function closePeregrinacionModal() {
+            document.getElementById('peregrinacion-modal').style.display = 'none';
+        }
+
+        function reservarPeregrinacion() {
+            alert("✅ Reserva de peregrinación enviada correctamente.\n\nGrazas por confiar no Faro Pequeno.");
+            closePeregrinacionModal();
+        }
+
+        window.onload = () => {
+            initScrollReveal();
+            hideVideoPlaceholder();
+            renderReseñas();
+        };
+    </script>
+</body>
+</html>
